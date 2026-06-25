@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AreTheyVegan — Chef Debb | Plant-Based Private Chef & Catering</title>
+<meta name="description" content="AreTheyVegan by Chef Debb — elevated plant-based private dining, catering & vegan culinary experiences. Now booking June, July & August.">
+
+<!-- ===== 4-FONT SYSTEM ===== -->
+<!-- Playfair Display (bold titles) · Montserrat (skinny subtitles) · Great Vibes (cursive) · Cormorant Garamond (thin body) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800;900&family=Montserrat:wght@300;500;600;700&family=Great+Vibes&family=Cormorant+Garamond:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ===================== NAV ===================== -->
+<header class="nav" id="nav">
+  <a href="#home" class="brand-mark">
+    <span class="b1">AreTheyVegan</span>
+    <span class="b2">Chef Debb</span>
+  </a>
+  <nav class="links" id="navLinks">
+    <a href="#menu">Menu</a>
+    <a href="#recipes">Recipes</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#portfolio">Portfolio</a>
+    <a href="#booking">Book</a>
+    <a href="#ask">Ask</a>
+    <a href="#social">Connect</a>
+  </nav>
+  <button class="menu-toggle" id="menuToggle" aria-label="Menu">☰</button>
+</header>
+
+<!-- ===================== HERO ===================== -->
+<section class="hero" id="home">
+  <div class="wrap">
+    <div class="sub">Plant-Based Cooking · Holistic Healing</div>
+    <h1 class="brand">ARETHEY<br>VEGAN<em>by Chef Debb</em></h1>
+    <div class="by">Nourishing Bodies · Elevating Souls</div>
+    <h2 class="tagline">Healing through plants. <span>Made with love.</span></h2>
+    <p class="lead desc">Elevated, exclusively plant-based private dining, catering and culinary experiences — crafted with intention for those who want food that feels as good as it tastes.</p>
+    <div class="cta-row">
+      <a href="#booking" class="btn">Book an Experience</a>
+      <a href="#menu" class="btn ghost">This Month's Menu</a>
+    </div>
+    <div class="booking-strip">
+      <span class="bk-label">Now Booking</span>
+      <div class="months"><span>June</span><span>July</span><span>August</span></div>
+      <span class="bk-label" style="color:var(--lav)">Limited Dates</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SERVICES ===================== -->
+<section class="services" id="services">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="script">what I offer</div>
+      <h2 class="title">Services</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="svc-grid">
+      <div class="svc">
+        <div class="ic">🍽️</div>
+        <h3>Private Food Experiences</h3>
+        <span class="sub">Intimate · Personalized</span>
+        <p class="desc">Customized gourmet plant-based menus for intimate dinners, wellness retreats & special occasions.</p>
+      </div>
+      <div class="svc">
+        <div class="ic">🌿</div>
+        <h3>Catering Services</h3>
+        <span class="sub">Elevated · Conscious</span>
+        <p class="desc">Beautiful plant-based catering for weddings, private events, corporate gatherings & more.</p>
+      </div>
+      <div class="svc">
+        <div class="ic">👩‍🍳</div>
+        <h3>Vegan Culinary Lessons</h3>
+        <span class="sub">Hands-On · Tailored</span>
+        <p class="desc">Learn the art of plant-based cooking with lessons tailored to your goals. Perfect for all skill levels.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== MONTHLY MENU ===================== -->
+<section class="menu-section" id="menu">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="script">this month's</div>
+      <h2 class="title">Exclusive Menu</h2>
+      <div class="divider"></div>
+      <div class="menu-meta">
+        <span class="menu-pill" id="menuMonth">June 2026</span>
+      </div>
+      <p class="desc" id="menuNote"></p>
+    </div>
+    <div class="menu-grid" id="menuGrid"></div>
+
+    <div class="admin-bar" id="adminBar" style="display:none">
+      <button class="btn lav" onclick="editDish()">+ Add Dish</button>
+      <button class="btn ghost" onclick="changeMonth()">Change Month</button>
+      <button class="btn ghost" onclick="resetMenu()">Reset</button>
+    </div>
+    <p class="admin-note">
+      <button id="editToggle" onclick="toggleEdit()" style="background:none;border:0;color:var(--gold);cursor:pointer;font-family:var(--f-sub);letter-spacing:.16em;text-transform:uppercase;font-size:.66rem">Edit This Month</button>
+      &nbsp;— Chef Debb can update this curated list every month.
+    </p>
+  </div>
+</section>
+
+<!-- ===================== RECIPES ===================== -->
+<section class="recipes" id="recipes">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="script">from my kitchen</div>
+      <h2 class="title">Recipes</h2>
+      <div class="divider"></div>
+      <p class="desc">A taste of the plates I love most. Tap any recipe to see the full method, ingredients & allergen notes.</p>
+    </div>
+    <div class="recipe-grid" id="recipeGrid"></div>
+  </div>
+</section>
+
+<!-- Recipe detail overlay -->
+<div class="recipe-view" id="recipeView">
+  <button class="btn rv-back" onclick="closeRecipe()">← Back</button>
+  <div class="rv-hero" id="rvHero"></div>
+  <div class="rv-inner">
+    <div class="script" id="rvScript">Recipe</div>
+    <h1 id="rvTitle"></h1>
+    <p class="desc" id="rvStory"></p>
+    <div class="rv-meta" id="rvMeta"></div>
+    <div class="rv-allergens" id="rvAllergens"></div>
+    <div class="rv-cols">
+      <div>
+        <h3>Ingredients</h3>
+        <ul class="rv-ing" id="rvIng"></ul>
+      </div>
+      <div>
+        <h3>Method</h3>
+        <ol class="rv-steps" id="rvSteps"></ol>
+      </div>
+    </div>
+    <div style="margin-top:46px;text-align:center">
+      <a href="#booking" class="btn" onclick="closeRecipe()">Have Chef Debb cook this for you</a>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== PRICING ===================== -->
+<section class="pricing" id="pricing">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="script">investment</div>
+      <h2 class="title">Pricing</h2>
+      <div class="divider"></div>
+      <p class="desc">Transparent starting rates for private clients and events. Every experience is bespoke — final quotes are tailored to your menu, guest count & location.</p>
+    </div>
+    <div class="price-tabs">
+      <button data-t="private" class="active" onclick="renderPricing('private')">Private Clients</button>
+      <button data-t="event" onclick="renderPricing('event')">Events</button>
+    </div>
+    <div class="price-grid" id="priceGrid"></div>
+  </div>
+</section>
+
+<!-- ===================== PORTFOLIO ===================== -->
+<section class="portfolio" id="portfolio">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="script">who I've cooked for</div>
+      <h2 class="title">Portfolio</h2>
+      <div class="divider"></div>
+    </div>
+
+    <div class="pf-block">
+      <div class="pf-head"><span class="script">Private Clients</span><span class="ln"></span></div>
+      <div class="pf-grid" id="pfPrivate"></div>
+    </div>
+
+    <div class="pf-block">
+      <div class="pf-head"><span class="script">Events & Brands</span><span class="ln"></span></div>
+      <div class="pf-grid" id="pfEvent"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== BOOKING ===================== -->
+<section class="booking" id="booking">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="script">let's create something beautiful</div>
+      <h2 class="title">Book an Experience</h2>
+      <div class="divider"></div>
+      <p class="desc">Tell me about your occasion and I'll craft a menu around you. Choose private or event below.</p>
+    </div>
+
+    <div class="book-tabs">
+      <button data-b="private" class="active" onclick="switchBookTab('private')">Private Client Booking</button>
+      <button data-b="event" onclick="switchBookTab('event')">Event Booking</button>
+    </div>
+
+    <form class="book-form" id="bookForm" onsubmit="submitBooking(event)">
+      <input type="hidden" name="type" id="bookType" value="private">
+      <div class="frow">
+        <div class="field"><label>Full Name</label><input name="name" required placeholder="Your name"></div>
+        <div class="field"><label>Email</label><input name="email" type="email" required placeholder="you@email.com"></div>
+      </div>
+      <div class="frow">
+        <div class="field"><label>Phone</label><input name="phone" placeholder="(optional)"></div>
+        <div class="field"><label id="occasionLabel">Occasion</label><input name="occasion" placeholder="Birthday, retreat, wedding…"></div>
+      </div>
+      <div class="frow">
+        <div class="field"><label>Preferred Date</label><input name="date" type="date"></div>
+        <div class="field"><label id="guestLabel">Number of Guests</label><input name="guests" type="number" min="1" placeholder="e.g. 6"></div>
+      </div>
+      <div class="frow">
+        <div class="field"><label>Package</label>
+          <select name="package" id="bk_package"></select>
+        </div>
+        <div class="field"><label>Location</label><input name="location" placeholder="City / venue"></div>
+      </div>
+      <div class="field full">
+        <label>Allergies & Dietary Notes</label>
+        <input name="allergies" placeholder="Gluten-free, nut allergy, etc.">
+      </div>
+      <div class="field full">
+        <label>Tell me about your vision</label>
+        <textarea name="message" placeholder="Cravings, theme, vibe, anything goes…"></textarea>
+      </div>
+      <div class="book-submit"><button class="btn" type="submit">Send Booking Request</button></div>
+    </form>
+
+    <div class="book-success" id="bookSuccess">
+      <div class="script">Thank you, <span id="bookName">there</span>!</div>
+      <p class="desc" style="margin:14px 0 22px">Your request is in. Chef Debb personally reviews every booking and will be in touch within 48 hours to confirm details & craft your menu.</p>
+      <button class="btn ghost" onclick="newBooking()">Submit Another</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ASK CHEF DEBB / FAQ ===================== -->
+<section class="ask" id="ask">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="script">questions?</div>
+      <h2 class="title">Ask Chef Debb</h2>
+      <div class="divider"></div>
+      <p class="desc">Catering, dishes, allergens, custom menus — ask away. Browse the common questions or send a note directly.</p>
+    </div>
+    <div class="ask-grid">
+      <div class="faq-list" id="faqList"></div>
+      <form class="ask-form" onsubmit="submitAsk(event)">
+        <h3>Send a Question</h3>
+        <p class="desc" style="margin-bottom:20px">Have something specific in mind? I'll get back to you personally.</p>
+        <div class="field" style="margin-bottom:16px"><label>Your Name</label><input required placeholder="Name"></div>
+        <div class="field" style="margin-bottom:16px"><label>Email</label><input type="email" required placeholder="you@email.com"></div>
+        <div class="field" style="margin-bottom:16px"><label>Topic</label>
+          <select><option>Catering</option><option>A specific dish</option><option>Allergen information</option><option>Custom menu</option><option>Pricing</option><option>Something else</option></select>
+        </div>
+        <div class="field" style="margin-bottom:20px"><label>Your Question</label><textarea required placeholder="Ask me anything…"></textarea></div>
+        <button class="btn lav" type="submit">Send Question</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SOCIAL ===================== -->
+<section class="social" id="social">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="script">stay close</div>
+      <h2 class="title">Connect With Me</h2>
+      <div class="divider"></div>
+      <p class="desc">Catch up with Chef Debb, behind-the-scenes plating, recipes & booking drops.</p>
+    </div>
+    <div class="social-grid" id="socialGrid"></div>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer>
+  <div class="script">AreTheyVegan</div>
+  <div class="b1">by Chef Debb</div>
+  <p class="tags">Plant-Based Lifestyle · Holistic Healing · Mindful Living</p>
+  <p class="desc" style="margin-bottom:6px">Good Food. High Vibes. Real Healing.</p>
+  <p class="copy">© 2026 AreTheyVegan by Chef Debb · I.C.E. Trained Health-Supportive Culinary Arts · NYC</p>
+</footer>
+
+<!-- ===================== EDIT DISH MODAL ===================== -->
+<div class="modal" id="editModal">
+  <div class="modal-box">
+    <h3 id="ed_title">Edit Dish</h3>
+    <form onsubmit="saveDish(event)">
+      <input type="hidden" id="ed_index">
+      <div class="field" style="margin-bottom:14px"><label>Dish Name</label><input id="ed_name" required></div>
+      <div class="field" style="margin-bottom:14px"><label>Short Description</label><input id="ed_desc"></div>
+      <div class="frow">
+        <div class="field"><label>Price</label><input id="ed_price" placeholder="$32"></div>
+        <div class="field"><label>Tag</label><input id="ed_tag" placeholder="New, Signature…"></div>
+      </div>
+      <div class="field full" style="margin:14px 0 20px"><label>Image URL (optional)</label><input id="ed_img" placeholder="https://…"></div>
+      <div style="display:flex;gap:12px;justify-content:flex-end">
+        <button type="button" class="btn ghost" onclick="closeModal()">Cancel</button>
+        <button type="submit" class="btn">Save</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
