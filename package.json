@@ -1,0 +1,25 @@
+{
+  "name": "aretheyvegan",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AreTheyVegan by Chef Debb — plant-based private chef marketing & booking website (static site).",
+  "author": "AreTheyVegan by Chef Debb",
+  "license": "MIT",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "build": "echo \"No build step — static site. Files are served as-is.\"",
+    "dev": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "static-site",
+    "vegan",
+    "private-chef",
+    "html",
+    "css",
+    "javascript"
+  ]
+}
